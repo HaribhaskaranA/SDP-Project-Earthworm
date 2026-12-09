@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EARTHWORM | Smart Agri Market Linkage</title>
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark earthworm-navbar sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#" onclick="showSection('home')">
+        <img src="assets/logo.jpg" alt="Earthworm Logo" class="brand-logo rounded-circle">
+        <div>
+          <span class="d-block lh-1">EARTHWORM</span>
+          <small class="fw-normal text-warning" style="font-size: 11px;">Agri Market Linkage</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <!-- Farmer Navigation Links (shown when logged in as Farmer) -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 d-none" id="farmerNavLinks">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" onclick="showSection('dashboard')"><i class="bi bi-house-door"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('market')"><i class="bi bi-graph-up-arrow"></i> Market Prices</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('budget')"><i class="bi bi-calculator"></i> Crop Budget</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('quality')"><i class="bi bi-camera"></i> Quality Scan</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('transport')"><i class="bi bi-truck"></i> Storage &amp; Transport</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('help')"><i class="bi bi-headset"></i> Help &amp; Complaints</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('assistant')"><i class="bi bi-robot"></i> Agri Helper</a>
+          </li>
+        </ul>
+
+        <!-- Buyer Navigation Links (shown when logged in as Buyer) -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 d-none" id="buyerNavLinks">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" onclick="showSection('buyer-lots')"><i class="bi bi-box-seam"></i> Available Lots</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('buyer-tracking')"><i class="bi bi-geo-alt"></i> Live Transport ETA</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('buyer-help')"><i class="bi bi-headset"></i> Buyer Help</a>
+          </li>
+        </ul>
+
+        <!-- Right Side User Badge & Logout -->
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <span class="badge bg-warning text-dark d-none" id="userRoleBadge">Guest</span>
+          <button class="btn btn-outline-light btn-sm d-none" id="logoutBtn" onclick="logoutUser()">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN PAGE CONTENT ==================== -->
+  <main class="container my-4">
+
+    <!-- 1. LOGIN & REGISTER SECTION (Default Screen) -->
+    <section id="section-auth" class="app-section">
+      <div class="row align-items-center g-4">
+        <!-- Left Hero Info -->
+        <div class="col-lg-6">
+          <span class="badge bg-success-subtle text-success border border-success mb-2 px-3 py-2">
+            🌱 Direct Farm-to-Buyer Platform (Frontend Demo)
+          </span>
+          <h1 class="display-6 fw-bold text-earthworm mb-3">
+            Fair Prices, Smart Quality Grading &amp; Live Farm Transport
+          </h1>
+          <p class="text-muted lead fs-6">
+            EARTHWORM connects farmers directly with institutional buyers using transparent mandi prices, cold storage booking, live ETA tracking, and easy complaint support.
+          </p>
+          <div class="row g-2 mt-3">
+            <div class="col-6">
+              <div class="p-3 bg-white rounded border shadow-sm">
+                <h6 class="fw-bold text-success mb-1"><i class="bi bi-cash-coin"></i> 0% Middlemen</h6>
+                <small class="text-muted">Direct buyer-to-farmer settlement</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 bg-white rounded border shadow-sm">
+                <h6 class="fw-bold text-primary mb-1"><i class="bi bi-truck"></i> Live ETA</h6>
+                <small class="text-muted">5-stage farmgate pickup tracking</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Login / Register Card -->
+        <div class="col-lg-6">
+          <div class="card shadow border-0 rounded-4">
+            <div class="card-header bg-earthworm text-white p-3 rounded-top-4">
+              <ul class="nav nav-pills nav-fill" id="authTab">
+                <li class="nav-item">
+                  <button class="nav-link active text-white fw-semibold" id="tab-login-btn" onclick="toggleAuthMode('login')">Login</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link text-white fw-semibold" id="tab-register-btn" onclick="toggleAuthMode('register')">Register</button>
+                </li>
+              </ul>
+            </div>
+            <div class="card-body p-4">
+              <!-- Login Form -->
+              <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Select Role</label>
+                  <select class="form-select" id="loginRole">
+                    <option value="farmer">👨‍🌾 Farmer (Producer)</option>
+                    <option value="buyer">🏢 Buyer (Institutional)</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Phone Number or User ID</label>
+                  <input type="text" class="form-control" id="loginUser" placeholder="e.g. 9876543210 or EW-TN-8842" value="EW-TN-8842" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Password</label>
+                  <input type="password" class="form-control" id="loginPass" placeholder="Enter password" value="demo123" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-bold py-2">
+                  <i class="bi bi-box-arrow-in-right"></i> Login to Portal
+                </button>
+              </form>
+
+              <!-- Register Form (Hidden by default) -->
+              <form id="registerForm" class="d-none" onsubmit="handleRegister(event)">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">I am a</label>
+                  <select class="form-select" id="regRole">
+                    <option value="farmer">👨‍🌾 Farmer</option>
+                    <option value="buyer">🏢 Buyer</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Full Name / Company Name</label>
+                  <input type="text" class="form-control" id="regName" placeholder="e.g. Ramasamy K" required>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label class="form-label fw-semibold">Phone</label>
+                    <input type="tel" class="form-control" id="regPhone" placeholder="9876543210" required>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label fw-semibold">District</label>
+                    <select class="form-select" id="regDistrict">
+                      <option>Coimbatore</option>
+                      <option>Madurai</option>
+                      <option>Salem</option>
+                      <option>Erode</option>
+                      <option>Thanjavur</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Create Password</label>
+                  <input type="password" class="form-control" id="regPass" placeholder="Minimum 4 characters" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-bold py-2">
+                  <i class="bi bi-person-plus"></i> Create Account
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FARMER DASHBOARD SECTION -->
+    <section id="section-dashboard" class="app-section d-none">
+      <div class="p-4 rounded-4 bg-earthworm text-white mb-4 shadow-sm d-flex flex-wrap justify-content-between align-items-center">
+        <div>
+          <small class="text-warning fw-bold text-uppercase">Welcome Back, Farmer</small>
+          <h2 class="fw-bold mb-1" id="dashFarmerName">Ramasamy K</h2>
+          <p class="mb-0 small opacity-75">
+            ID: <span id="dashFarmerId">EW-TN-8842</span> &bull; District: <span id="dashDistrict">Coimbatore</span> &bull; Land: 2.5 Acres
+          </p>
+        </div>
+        <button class="btn btn-warning fw-bold mt-2 mt-md-0" onclick="showSection('quality')">
+          <i class="bi bi-plus-circle"></i> Scan &amp; Post New Harvest
+        </button>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body">
+              <small class="text-muted fw-semibold">Active Harvest Lots</small>
+              <h3 class="fw-bold text-success mt-1" id="statLotCount">2</h3>
+              <span class="badge bg-success-subtle text-success">Ready for Buyers</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body">
+              <small class="text-muted fw-semibold">Top Mandi Price</small>
+              <h3 class="fw-bold text-primary mt-1">₹28.50/kg</h3>
+              <span class="badge bg-primary-subtle text-primary">Tomato (Grade A)</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body">
+              <small class="text-muted fw-semibold">Cold Storage</small>
+              <h3 class="fw-bold text-info mt-1">2,000 kg</h3>
+              <span class="badge bg-info-subtle text-info">Bay #C-14 (4°C)</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body">
+              <small class="text-muted fw-semibold">Escrow Balance</small>
+              <h3 class="fw-bold text-dark mt-1">₹57,000</h3>
+              <span class="badge bg-warning-subtle text-dark">Pending Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Cards -->
+      <h5 class="fw-bold mb-3">Quick Actions</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 feature-card" onclick="showSection('market')">
+            <div class="card-body">
+              <div class="fs-2 text-success mb-2"><i class="bi bi-graph-up-arrow"></i></div>
+              <h5 class="fw-bold">Mandi Market Radar</h5>
+              <p class="text-muted small mb-0">Check daily crop prices across Tamil Nadu markets.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 feature-card" onclick="showSection('budget')">
+            <div class="card-body">
+              <div class="fs-2 text-primary mb-2"><i class="bi bi-calculator"></i></div>
+              <h5 class="fw-bold">Crop Profit Calculator</h5>
+              <p class="text-muted small mb-0">Estimate cultivation cost, yield &amp; profit before sowing.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 feature-card" onclick="showSection('transport')">
+            <div class="card-body">
+              <div class="fs-2 text-warning mb-2"><i class="bi bi-truck"></i></div>
+              <h5 class="fw-bold">Transport ETA &amp; Storage</h5>
+              <p class="text-muted small mb-0">Track pickup truck ETA and book shared ride-pooling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MANDI MARKET PRICES SECTION -->
+    <section id="section-market" class="app-section d-none">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <h4 class="fw-bold mb-0"><i class="bi bi-graph-up-arrow text-success"></i> Live Mandi Market Prices</h4>
+            <small class="text-muted">Sample daily wholesale rates across regional APMCs</small>
+          </div>
+          <div class="d-flex gap-2">
+            <input type="text" id="marketSearchInput" class="form-control form-control-sm" placeholder="Search crop or market..." onkeyup="filterMarketTable()">
+            <select id="marketDistrictFilter" class="form-select form-select-sm" onchange="filterMarketTable()">
+              <option value="ALL">All Districts</option>
+              <option value="Coimbatore">Coimbatore</option>
+              <option value="Madurai">Madurai</option>
+              <option value="Salem">Salem</option>
+              <option value="Erode">Erode</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-success">
+                <tr>
+                  <th>Crop</th>
+                  <th>Market / Mandi</th>
+                  <th>District</th>
+                  <th>Min Price</th>
+                  <th>Max Price</th>
+                  <th>Modal Price (₹/kg)</th>
+                </tr>
+              </thead>
+              <tbody id="marketTableBody">
+                <!-- Populated by js/app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CROP BUDGET (WHAT-IF CALCULATOR) SECTION -->
+    <section id="section-budget" class="app-section d-none">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-earthworm text-white fw-bold">
+              <i class="bi bi-calculator"></i> What-If Crop Profit Calculator
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Select Crop</label>
+                <select id="calcCrop" class="form-select" onchange="calculateBudget()">
+                  <option value="tomato">Tomato (Hybrid)</option>
+                  <option value="onion">Small Onion (Shallot)</option>
+                  <option value="banana">Red Banana</option>
+                  <option value="paddy">Paddy (Rice)</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Land Area (Acres)</label>
+                <input type="number" id="calcAcres" class="form-control" value="2.5" min="0.5" step="0.5" oninput="calculateBudget()">
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Expected Selling Price (₹/kg)</label>
+                <input type="number" id="calcPrice" class="form-control" value="26" min="5" oninput="calculateBudget()">
+              </div>
+              <button class="btn btn-success w-100 fw-bold" onclick="calculateBudget()">
+                Calculate Profit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white fw-bold">
+              <i class="bi bi-bar-chart-fill text-success"></i> Estimated Harvest Economics
+            </div>
+            <div class="card-body">
+              <div class="row g-3 text-center mb-4">
+                <div class="col-4">
+                  <div class="p-3 bg-light rounded-3 border">
+                    <small class="text-muted d-block">Est. Yield</small>
+                    <h5 class="fw-bold text-dark mb-0" id="resYield">20,000 kg</h5>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-3 bg-danger-subtle rounded-3 border border-danger-subtle">
+                    <small class="text-danger d-block">Total Cost</small>
+                    <h5 class="fw-bold text-danger mb-0" id="resCost">₹1,37,500</h5>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-3 bg-success-subtle rounded-3 border border-success-subtle">
+                    <small class="text-success d-block">Net Profit</small>
+                    <h5 class="fw-bold text-success mb-0" id="resProfit">₹3,82,500</h5>
+                  </div>
+                </div>
+              </div>
+              <p class="small text-muted mb-2">Estimated Gross Revenue: <strong id="resRevenue">₹5,20,000</strong></p>
+              <div class="progress" style="height: 24px;">
+                <div id="costProgressBar" class="progress-bar bg-danger" style="width: 26%;">Cost</div>
+                <div id="profitProgressBar" class="progress-bar bg-success" style="width: 74%;">Profit</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QUALITY GRADING (FRONTEND DEMO) SECTION -->
+    <section id="section-quality" class="app-section d-none">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-earthworm text-white fw-bold">
+              <i class="bi bi-camera"></i> Produce Quality Scanner (Demo)
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Crop Type</label>
+                <select id="scanCrop" class="form-select">
+                  <option>Tomato</option>
+                  <option>Onion</option>
+                  <option>Banana</option>
+                  <option>Potato</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Harvest Quantity (kg)</label>
+                <input type="number" id="scanQty" class="form-control" value="1500" min="100">
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Upload Harvest Photo (Optional)</label>
+                <input type="file" id="scanPhotoInput" class="form-control" accept="image/*" onchange="previewScanImage(event)">
+              </div>
+              <div class="text-center bg-dark rounded-3 p-2 mb-3">
+                <img id="scanPreviewImg" src="assets/slide4_ai_scanner.jpg" alt="Produce Preview" class="img-fluid rounded" style="max-height: 200px; object-fit: contain;">
+              </div>
+              <button class="btn btn-success w-100 fw-bold" onclick="runQualityScan()">
+                <i class="bi bi-magic"></i> Analyze Quality &amp; Grade
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white fw-bold">
+              <i class="bi bi-patch-check text-success"></i> Quality Report Result
+            </div>
+            <div class="card-body" id="qualityResultBox">
+              <div class="text-center text-muted py-5">
+                <i class="bi bi-upc-scan display-4"></i>
+                <p class="mt-2">Click <strong>"Analyze Quality &amp; Grade"</strong> to see simulated grading scores and post the lot to the Buyer Portal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COLD STORAGE & TRANSPORT ETA SECTION -->
+    <section id="section-transport" class="app-section d-none">
+      <div class="row g-4">
+        <!-- Transport ETA Tracker -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-earthworm text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold"><i class="bi bi-truck"></i> Live Transport ETA Tracker</span>
+              <span class="badge bg-warning text-dark" id="transportBadge">Reaching Farm</span>
+            </div>
+            <div class="card-body">
+              <!-- 5-Stage Stepper -->
+              <div class="d-flex justify-content-between text-center mb-3" id="transportStepper">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div class="alert alert-success d-flex justify-content-between align-items-center py-2">
+                <span class="small fw-semibold" id="transportStatusText">Current: Reaching Farm</span>
+                <button class="btn btn-sm btn-success fw-bold" onclick="nextTransportStage()">
+                  Next Stage <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+
+              <!-- Dual ETA Cards -->
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <div class="p-3 rounded-3 border border-success bg-success-subtle">
+                    <small class="fw-bold text-success d-block">🚜 PICKUP ETA (TO FARM)</small>
+                    <h4 class="fw-bold mb-0 mt-1" id="pickupEtaVal">12 mins</h4>
+                    <small class="text-muted" id="pickupEtaSub">4.2 km away</small>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-3 rounded-3 border border-primary bg-primary-subtle">
+                    <small class="fw-bold text-primary d-block">🏁 DELIVERY ETA (TO BUYER)</small>
+                    <h4 class="fw-bold mb-0 mt-1" id="deliveryEtaVal">Est. ~45 mins</h4>
+                    <small class="text-muted" id="deliveryEtaSub">18.5 km to Mandi</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 bg-light rounded-3 border d-flex justify-content-between align-items-center">
+                <div>
+                  <strong class="d-block">Driver: Murugan K (Bolero Pickup)</strong>
+                  <small class="text-muted">Vehicle: TN-25-AK-4820 &bull; Shared Pool: ₹800/slot</small>
+                </div>
+                <button class="btn btn-outline-success btn-sm fw-bold" onclick="alert('Calling Driver Murugan K... (Demo)')">
+                  <i class="bi bi-telephone"></i> Call
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cold Storage Booking -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white fw-bold">
+              <i class="bi bi-snow text-info"></i> Subsidized Cold Storage Hubs
+            </div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="p-3 border rounded-3 bg-light">
+                <div class="d-flex justify-content-between">
+                  <h6 class="fw-bold mb-1">Coimbatore Solar Cold Hub</h6>
+                  <span class="badge bg-info text-dark">4°C</span>
+                </div>
+                <p class="small text-muted mb-2">Available: 12 Tons &bull; ₹0.50 / kg / day</p>
+                <button class="btn btn-sm btn-outline-primary w-100 fw-bold" onclick="bookColdStorage('Coimbatore Solar Cold Hub')">
+                  Book 1,000 kg Locker
+                </button>
+              </div>
+              <div class="p-3 border rounded-3 bg-light">
+                <div class="d-flex justify-content-between">
+                  <h6 class="fw-bold mb-1">Pollachi Agro Reefer Bay</h6>
+                  <span class="badge bg-info text-dark">6°C</span>
+                </div>
+                <p class="small text-muted mb-2">Available: 8 Tons &bull; ₹0.60 / kg / day</p>
+                <button class="btn btn-sm btn-outline-primary w-100 fw-bold" onclick="bookColdStorage('Pollachi Agro Reefer Bay')">
+                  Book 1,000 kg Locker
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FARMER HELP & COMPLAINTS SECTION -->
+    <section id="section-help" class="app-section d-none">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-earthworm text-white fw-bold">
+              <i class="bi bi-pencil-square"></i> Raise a Complaint (Farmer)
+            </div>
+            <div class="card-body">
+              <form onsubmit="submitComplaint(event, 'farmer')">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Issue Category</label>
+                  <select id="farmerCompCategory" class="form-select">
+                    <option>Delayed Payment (&gt; 24 Hours)</option>
+                    <option>Quality Grading Dispute</option>
+                    <option>Transport / Pickup Delay</option>
+                    <option>Cold Storage Issue</option>
+                    <option>App Technical Support</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Order / Lot Reference</label>
+                  <input type="text" id="farmerCompRef" class="form-control" value="#LOT-TN-8842" placeholder="e.g. #LOT-TN-8842">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Complaint Description</label>
+                  <textarea id="farmerCompDesc" class="form-control" rows="3" placeholder="Describe your issue..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-bold">
+                  Submit Complaint
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-list-check text-success"></i> My Submitted Complaints</span>
+              <span class="badge bg-success" id="farmerCompCount">1</span>
+            </div>
+            <div class="card-body" id="farmerComplaintsList">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AGRI HELPER CHAT (FRONTEND DEMO) SECTION -->
+    <section id="section-assistant" class="app-section d-none">
+      <div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 720px;">
+        <div class="card-header bg-earthworm text-white d-flex justify-content-between align-items-center">
+          <span class="fw-bold"><i class="bi bi-robot"></i> EARTHWORM Agri Helper (Offline Demo)</span>
+          <span class="badge bg-success">Ready</span>
+        </div>
+        <div class="card-body">
+          <div id="chatBox" class="border rounded-3 p-3 bg-light mb-3" style="height: 300px; overflow-y: auto;">
+            <div class="mb-2">
+              <span class="badge bg-success mb-1">Agri Helper</span>
+              <div class="p-2 bg-white rounded border small">
+                Vanakkam! Ask me about <strong>onion</strong>, <strong>tomato</strong>, <strong>cold storage</strong>, <strong>transport</strong>, or <strong>payment</strong>.
+              </div>
+            </div>
+          </div>
+          <div class="input-group">
+            <input type="text" id="chatInput" class="form-control" placeholder="Type your question..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button class="btn btn-success fw-bold" onclick="sendChatMessage()">
+              <i class="bi bi-send"></i> Ask
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUYER PORTAL: AVAILABLE LOTS -->
+    <section id="section-buyer-lots" class="app-section d-none">
+      <div class="p-4 rounded-4 bg-primary text-white mb-4 shadow-sm d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-info fw-bold">INSTITUTIONAL BUYER PORTAL</small>
+          <h3 class="fw-bold mb-0">Reliance Fresh Central Agri Procurement</h3>
+          <small class="opacity-75">Direct Farmer Lots &bull; Verified Quality &bull; Escrow Protected</small>
+        </div>
+        <span class="badge bg-light text-primary fs-6">Escrow: ₹5,00,000</span>
+      </div>
+      <div class="row g-3" id="buyerLotsContainer">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 10. BUYER PORTAL: LIVE TRANSPORT ETA -->
+    <section id="section-buyer-tracking" class="app-section d-none">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+          <span class="fw-bold"><i class="bi bi-geo-alt"></i> Buyer Consignment Transport ETA</span>
+          <span class="badge bg-warning text-dark" id="buyerEtaBadge">In Transit</span>
+        </div>
+        <div class="card-body">
+          <p class="small text-muted">Tracking Lot <strong>#LOT-TN-902 (Tomato - 2,000 kg)</strong> from Farmer <strong>#EW-TN-8842</strong> to Fulfillment Hub.</p>
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <div class="p-3 bg-light border rounded-3">
+                <small class="text-success fw-bold d-block">🚜 FARMGATE PICKUP</small>
+                <h5 class="fw-bold mb-0 text-success">✓ Pickup Completed</h5>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 bg-primary-subtle border border-primary rounded-3">
+                <small class="text-primary fw-bold d-block">🏁 WAREHOUSE DELIVERY ETA</small>
+                <h5 class="fw-bold mb-0 text-primary">18 mins (10.4 km)</h5>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 bg-light border rounded-3">
+                <small class="text-muted fw-bold d-block">❄️ REEFER TEMP</small>
+                <h5 class="fw-bold mb-0">4.2°C (Optimal)</h5>
+              </div>
+            </div>
+          </div>
+          <div class="progress" style="height: 22px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width: 72%;">
+              In Transit (72% Complete)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. BUYER PORTAL: HELP & COMPLAINTS (Stays inside Buyer Portal!) -->
+    <section id="section-buyer-help" class="app-section d-none">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-primary text-white fw-bold">
+              <i class="bi bi-headset"></i> Raise a Buyer Complaint
+            </div>
+            <div class="card-body">
+              <form onsubmit="submitComplaint(event, 'buyer')">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Complaint Category</label>
+                  <select id="buyerCompCategory" class="form-select">
+                    <option>Quality Grading / Moisture Mismatch</option>
+                    <option>Transport Delay / ETA Breach</option>
+                    <option>Weighbridge Weight Discrepancy</option>
+                    <option>Escrow / Refund Request</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Consignment / Lot Reference</label>
+                  <input type="text" id="buyerCompRef" class="form-control" value="#LOT-TN-902" placeholder="e.g. #LOT-TN-902">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Issue Details</label>
+                  <textarea id="buyerCompDesc" class="form-control" rows="3" placeholder="Explain the issue..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-bold">
+                  Submit Buyer Complaint
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-clipboard-check text-primary"></i> Buyer Complaints &amp; Status</span>
+              <span class="badge bg-primary" id="buyerCompCount">1</span>
+            </div>
+            <div class="card-body" id="buyerComplaintsList">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom App JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>

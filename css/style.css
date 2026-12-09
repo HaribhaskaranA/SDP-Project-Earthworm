@@ -1,0 +1,73 @@
+/* EARTHWORM Beginner Bootstrap Theme Stylesheet */
+
+:root {
+  --earthworm-green: #0f381e;
+  --earthworm-green-light: #166534;
+}
+
+/* Custom Theme Colors */
+.earthworm-navbar,
+.bg-earthworm {
+  background-color: var(--earthworm-green) !important;
+}
+
+.text-earthworm {
+  color: var(--earthworm-green);
+}
+
+/* Logo Sizing */
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border: 2px solid #86efac;
+}
+
+/* Hover Effect for Dashboard Cards */
+.feature-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.stat-card {
+  border-left: 4px solid var(--earthworm-green-light) !important;
+}
+
+/* Transport Stepper Circles */
+.step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.step-active {
+  background-color: #166534;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(22, 101, 52, 0.2);
+}
+
+.step-done {
+  background-color: #198754;
+  color: #ffffff;
+}
+
+.step-pending {
+  background-color: #e2e8f0;
+  color: #64748b;
+}
+
+/* Active Nav Pill on Auth Card */
+#authTab .nav-link.active {
+  background-color: #166534;
+}
